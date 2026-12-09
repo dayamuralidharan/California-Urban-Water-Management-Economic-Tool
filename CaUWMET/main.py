@@ -15,7 +15,6 @@ from src.modelLogic.inputDataLocations import InputDataLocations
 
 from src.optimization.optimizeWMOs import OptimizeWMOs
 from src.optimization.getResults import GetResults
-
 # Main CaUWMET loop script
 def main():
     print("Begin CaUWMET!")

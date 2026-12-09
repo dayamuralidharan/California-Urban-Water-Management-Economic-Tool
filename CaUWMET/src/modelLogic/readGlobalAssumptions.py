@@ -4,8 +4,8 @@ from src.modelLogic.modelUtilities import reclassifyYearType
 class GlobalAssumptions:
     def __init__(self, inputDataLocations):
 
-        hydroYearTypeInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = 'Hydrology Assumptions', skiprows = 3)
-        contractorInformationInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = 'Contractor Assumptions', skiprows = 4)
+        hydroYearTypeInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Hydrology Assumptions', header=next(i for i, row in pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Hydrology Assumptions', header=None).iterrows() if row.iloc[0] == 'Year'))
+        contractorInformationInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Contractor Assumptions', header=next(i for i, row in pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Contractor Assumptions', header=None).iterrows() if 'Contractor' in row.astype(str).values))
 
         # Set up variables
         self.hydroYearType = hydroYearTypeInput

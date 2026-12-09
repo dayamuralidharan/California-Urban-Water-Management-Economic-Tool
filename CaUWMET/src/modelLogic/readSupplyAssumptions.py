@@ -6,11 +6,11 @@ class SupplyAssumptions:
         warnings.filterwarnings("ignore")
         
         #Read input data from spreadsheet
-        inputData_supplyInputType = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = 'Supply Assumptions', skiprows = 5, nrows = 1, usecols = 'A')
+        inputData_supplyInputType = pd.DataFrame(columns=[(sheet := pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=None)).iloc[sheet.index[sheet[0] == 'Select format of input of supply assumptions:'][0] + 1, 0]])
         baseSupplyInputAsTimeSeries = inputData_supplyInputType.columns
         baseSupplyInputAsTimeSeries = baseSupplyInputAsTimeSeries[0]
         
-        swpCVPSupplyDataInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = 'Supply Assumptions', skiprows = 665, nrows = 94, usecols = 'A:AR')
+        swpCVPSupplyDataInput = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=(sheet := pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=None), next(i for i in sheet.index if i > sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] and str(sheet.iloc[i, 0]).strip() == 'Year'))[1], nrows=sheet.dropna(how='all').index[-1] - next(i for i in sheet.index if i > sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] and str(sheet.iloc[i, 0]).strip() == 'Year') + 1, usecols=range(sheet.iloc[next(i for i in sheet.index if i > sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] and str(sheet.iloc[i, 0]).strip() == 'Year')].last_valid_index() + 1))
         self.swpCVPSupply = swpCVPSupplyDataInput
 
 
@@ -27,7 +27,7 @@ class SupplyAssumptions:
                       'supplyTimeSeries_potableReuse', 
                       'supplyTimeSeries_other']
             for sheet in sheets:
-                 data = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = sheet, skiprows = 1, nrows = 94, usecols = 'A:AR')
+                 data = pd.read_excel(inputDataLocations.inputDataFile, sheet_name=sheet, header=(temp := pd.read_excel(inputDataLocations.inputDataFile, sheet_name=sheet, header=None), next(i for i in temp.index if str(temp.iloc[i, 0]).strip() == 'Year'))[1])
                  if self.totalLocalSupply.empty:
                       self.totalLocalSupply = data
                  else:
@@ -44,7 +44,7 @@ class SupplyAssumptions:
             self.totalLocalSupply = {'Year': globalAssumptions.historicHydrologyYears}
             self.groundwaterLocalSupply = {'Year': globalAssumptions.historicHydrologyYears}
 
-            localSuppliesByType = pd.read_excel(inputDataLocations.inputDataFile, sheet_name = 'Supply Assumptions', skiprows = 11, nrows = 965, usecols = 'A:H')
+            localSuppliesByType = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=(sheet := pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=None), hdr := next(i for i in sheet.index if i > sheet.index[sheet[0] == 'Local and Regional Supply Scenarios'][0] and str(sheet.iloc[i, 0]).strip() == 'Variable'))[1], nrows=sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] - hdr - 1, usecols=range(sheet.iloc[hdr].last_valid_index() + 1))
             pd.DataFrame(localSuppliesByType.set_index('Contractor', inplace = True))
             
 
