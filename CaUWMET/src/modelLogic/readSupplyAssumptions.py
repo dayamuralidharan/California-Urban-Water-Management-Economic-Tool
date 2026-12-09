@@ -44,7 +44,7 @@ class SupplyAssumptions:
             self.totalLocalSupply = {'Year': globalAssumptions.historicHydrologyYears}
             self.groundwaterLocalSupply = {'Year': globalAssumptions.historicHydrologyYears}
 
-            localSuppliesByType = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=(sheet := pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=None), next(i for i in sheet.index if i > sheet.index[sheet[0] == 'Local and Regional Supply Scenarios'][0] and str(sheet.iloc[i, 0]).strip() == 'Variable'))[1], nrows=sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] - next(i for i in sheet.index if i > sheet.index[sheet[0] == 'Local and Regional Supply Scenarios'][0] and str(sheet.iloc[i, 0]).strip() == 'Variable') - 1, usecols='A:H')
+            localSuppliesByType = pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=(sheet := pd.read_excel(inputDataLocations.inputDataFile, sheet_name='Supply Assumptions', header=None), hdr := next(i for i in sheet.index if i > sheet.index[sheet[0] == 'Local and Regional Supply Scenarios'][0] and str(sheet.iloc[i, 0]).strip() == 'Variable'))[1], nrows=sheet.index[sheet[0] == 'State Water Project and Central Valley Project Supplies'][0] - hdr - 1, usecols=range(sheet.iloc[hdr].last_valid_index() + 1))
             pd.DataFrame(localSuppliesByType.set_index('Contractor', inplace = True))
             
 
